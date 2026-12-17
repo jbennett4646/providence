@@ -47,7 +47,7 @@ export function AccountForm({ invite }: { invite: string }) {
   );
 }
 
-export function AddChildForm() {
+export function AddChildForm({ grades }: { grades: number[] }) {
   const [state, action, pending] = useActionState<StepState, FormData>(addChild, {});
   const [key, setKey] = useState(0);
   return (
@@ -64,13 +64,12 @@ export function AddChildForm() {
         <label className={styles.field}>
           <span className={styles.label}>Grade</span>
           <select className={ui.input} name="grade" defaultValue={3}>
-            {Array.from({ length: 13 }, (_, g) => (
+            {grades.map((g) => (
               <option key={g} value={g}>
                 {gradeLabel(g)}
               </option>
             ))}
           </select>
-          <span className={styles.hint}>Manuals for Grades 1 to 5 are loaded now; other grades follow.</span>
         </label>
       </div>
       {state.error && <p className={styles.error}>{state.error}</p>}

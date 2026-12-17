@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import styles from "@/components/auth/Auth.module.css";
 import { Screen } from "@/components/Screen";
 import { cx, ui } from "@/components/ui/Controls";
-import { getCourse, getCourseIndex } from "@/lib/content/load";
+import { availableGrades, getCourse, getCourseIndex } from "@/lib/content/load";
 import { termOfWeek } from "@/lib/content/year";
 import { MON_SAT } from "@/lib/domain/calendar";
 import { todayIn } from "@/lib/domain/dates";
@@ -88,7 +88,7 @@ export default async function StartPage({ searchParams }: { searchParams: Promis
                 ))}
               </div>
             )}
-            <AddChildForm />
+            <AddChildForm grades={availableGrades()} />
             {h.children.length > 0 && (
               <div className={own.next}>
                 <Link href="/start?step=placement" className={cx(ui.btn, ui.dark)}>
