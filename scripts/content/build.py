@@ -173,7 +173,7 @@ def week_items(c,w,bs):
                 cur=[item(dt,str(x),lab or rl(dt,str(x))) for x in range(int(d[1]),int(d[2] or d[1])+1)]; continue
             LOG.append(("h3 in week",cid,g,w,t)); cur=None; intro.append(b); continue
         if k in("p","li"):
-            t=clean(b["t"]); lead=clean(b["lead"])
+            t=clean(b["t"]); lead=clean(b["lead"]) or (t if re.match(r"^\*[A-D]\. ",b["t"]) else "")
             m=re.match(r"^([A-D])(?:\.| ·) (.+)$",t,re.S)
             if m and re.match(r"^[A-D](\.| ·)",lead) and valid("queue",m[1]):
                 rest=m[2]; mm=re.match(r"^([^:.(—]+?)\s*(?=[:.(—]|$)(.*)$",rest,re.S)
@@ -350,7 +350,7 @@ def build(g,folder,cid,dash):
             (t["after"] if seen and lastw==z else t["reference"]).append(section(h or "",s["bs"]))
         t["weeks"].sort(key=lambda x:x["week"])
         if [w["week"] for w in t["weeks"]]!=list(range(a,z+1)): LOG.append(("WEEKS",cid,g,T,[w["week"] for w in t["weeks"]]))
-        mas,ck=find_check(cid,g,T,secs); t["mastery"]=mas
+        mas,ck=find_check(cid,g,T,secs) if g!=3 else (None,None); t["mastery"]=mas
         if ck: t["check"]=ck
         c["terms"].append(t)
     c.pop("_late",None); finish(c)
@@ -370,16 +370,34 @@ def finish(c):
                 x=b["text"]
                 if c["id"] in SENT or (c["id"]=="grammar" and (it["label"]=="Draft" or x.startswith("he "))) or (c["id"]=="penmanship" and re.match(r"(all|the|make|one|his|he|this|of)\b",x)) or (c["id"]=="spelling" and re.match(r"weeks ",x)): b["text"]=cap(x)
 
+# Grade 3 came with the site's original handoff. Its manuals leave the lesson names, routines and
+# passing marks to be read out by hand, so a rebuild keeps those from the file already on the site.
+G3_KEEP={"spelling","latin","pe"}   # laid out differently; the handoff's file is kept as it is
+def carry_over(c,path):
+    old=json.load(open(path))
+    for k in("tracks","orderRules","cadence"): c[k]=old[k]
+    for t,o in zip(c["terms"],old["terms"],strict=True):
+        t["title"]=o["title"]; t["mastery"]=o["mastery"]
+        if "check" in o: t["check"]=o["check"]
+        for w,v in zip(t["weeks"],o["weeks"],strict=True):
+            assert w["week"]==v["week"]
+            was={(i["track"],i["key"]):i for i in v["items"]}
+            assert list(was)==[(i["track"],i["key"]) for i in w["items"]],(c["id"],w["week"])
+            for i in w["items"]:
+                o2=was[i["track"],i["key"]]
+                if bool(o2.get("fromRoutine"))==bool(i.get("fromRoutine")): i["label"]=o2["label"]
+
 def main(g,out):
     os.makedirs(out,exist_ok=True); idx=[]
     for folder,cid,dash in COURSES:
-        r=build(g,folder,cid,dash)
+        r=build(g,folder,cid,dash) if not (g==3 and cid in G3_KEEP) else None
+        if g==3 and r: carry_over(r[1],os.path.join(out,r[0]))
         if not r: continue
         f,c=r; json.dump(c,open(os.path.join(out,f),"w"),ensure_ascii=False,separators=(",",":"))
         e={"id":c["id"],"course":c["course"],"dash":c["dash"],"file":f,"number":c["number"]}
         if c.get("elective"): e["elective"]=True
         idx.append(e)
-    json.dump(idx,open(os.path.join(out,"index.json"),"w"),ensure_ascii=False,separators=(",",":"))
+    if g!=3: json.dump(idx,open(os.path.join(out,"index.json"),"w"),ensure_ascii=False,separators=(",",":"))
 if __name__=="__main__":
     main(int(sys.argv[1]),sys.argv[2])
     for l in LOG: print(*l)

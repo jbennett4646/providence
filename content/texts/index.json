@@ -3300,6 +3300,12 @@
     "courses": [
      "literature"
     ]
+   },
+   {
+    "grade": 3,
+    "courses": [
+     "literature"
+    ]
    }
   ]
  },
@@ -5325,6 +5331,7 @@
    {
     "grade": 3,
     "courses": [
+     "literature",
      "bible"
     ]
    },
@@ -7156,7 +7163,14 @@
     "group": "The Story of Abraham Lincoln"
    }
   ],
-  "uses": []
+  "uses": [
+   {
+    "grade": 3,
+    "courses": [
+     "literature"
+    ]
+   }
+  ]
  },
  {
   "slug": "morris-heroes-of-progress-in-america",
