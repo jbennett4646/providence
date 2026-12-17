@@ -91,3 +91,7 @@ python3 scripts/content/texts.py <Texts folder> content
 - `content/texts/` holds one file per hosted text and an `index.json` (title, byline, source, parts, and the courses that name it). Run `texts.py` after `build.py`, since it finds which manuals name each text.
 - `/texts` lists and searches the library; `/texts/<slug>` shows a text's contents, and `?part=n` one chapter. Texts of up to 60,000 words also have `?part=all`. Like the manuals, the library is for signed-in families. `src/lib/content/texts.ts` loads it.
 - Edit the source files and rebuild rather than editing the JSON by hand. Grade 3 is different: its JSON came with the handoff, so `build.py 3 content/grade-3` takes the text from the manuals but keeps the lesson names, routines and passing marks already in the file, and leaves Spelling, Latin and Physical Education alone. If one of those three changes, or a passing mark does, edit its JSON by hand.
+
+## Slides
+
+`/slides` lists the PDFs in `public/` (see `src/app/slides/page.tsx`). Each set except the Introduction and the Grade Three Overview is built from a script in `scripts/marketing/`, for example `npx tsx scripts/marketing/books-and-reading.tsx`. The cover pictures are the first page of each PDF at 1000×562. Rebuild Books & Reading after adding texts; it prints the shelf counts.
