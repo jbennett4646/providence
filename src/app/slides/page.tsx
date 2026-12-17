@@ -7,6 +7,7 @@ export const metadata: Metadata = { title: "Slides" };
 
 const decks = [
   { title: "Introduction", note: "The academy, how it works, and tuition.", pages: 9, pdf: "/slides.pdf", cover: "/slides/introduction.png" },
+  { title: "Kindergarten Overview", note: "What a kindergartener learns. Course manuals to come.", pages: 7, pdf: "/slides/kindergarten-overview.pdf", cover: "/slides/kindergarten-overview.png" },
   { title: "Grade One Overview", note: "What a first grader learns, and how the year runs.", pages: 7, pdf: "/slides/grade-1-overview.pdf", cover: "/slides/grade-1-overview.png" },
   { title: "Grade Three Overview", note: "What a third grader learns, and how the year runs.", pages: 7, pdf: "/slides/grade-3-overview.pdf", cover: "/slides/grade-3-overview.png" },
 ];
