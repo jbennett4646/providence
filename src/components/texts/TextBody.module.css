@@ -1,0 +1,48 @@
+.body {
+  font-family: var(--pa-font-display);
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--pa-ink);
+  max-width: 34em;
+  overflow-wrap: break-word;
+}
+.p {
+  margin: 0 0 0.9em;
+  text-wrap: pretty;
+}
+.l {
+  margin: 0 0 0.4em;
+}
+.v {
+  margin: 0 0 1em;
+  white-space: pre-wrap;
+  break-inside: avoid;
+}
+.m {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-x: auto;
+  margin: 0 0 1.1em;
+}
+.h {
+  font-size: 22px;
+  margin: 1.4em 0 0.6em;
+  break-after: avoid;
+  scroll-margin-top: calc(var(--pa-topbar-h) + 12px);
+}
+.h:first-child {
+  margin-top: 0;
+}
+
+@media print {
+  .body {
+    font-size: 12.5pt;
+    line-height: 1.45;
+    max-width: none;
+  }
+  .m {
+    font-size: 9pt;
+    white-space: pre-wrap;
+  }
+}

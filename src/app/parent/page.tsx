@@ -160,7 +160,7 @@ async function Dashboard({ child, ctx, sent, weekNoteSeen, yearTitle, dayNum, ne
             {rows.map((r) => (
               <Link key={r.courseId} href={`/course/${r.courseId}`} className={styles.subject}>
                 <div>
-                  <div className={styles.subjectName}>{r.courseId === "latin" ? "Latin I" : r.name}</div>
+                  <div className={styles.subjectName}>{r.name === "Latin" ? "Latin I" : r.name}</div>
                   <div className={styles.subjectMeta}>
                     <span className={styles.gradeLabel}>{r.gradeLabel}</span>
                     {r.isFloor && <span className={ui.badgeFloor}>Floor</span>}
@@ -244,7 +244,7 @@ async function Dashboard({ child, ctx, sent, weekNoteSeen, yearTitle, dayNum, ne
           <div className={styles.floor}>
             <div className={styles.floorKicker}>Toward {floor.label}</div>
             <div className={styles.floorSentence}>
-              {floor.course.courseId === "latin" ? "Latin I" : floor.course.name} is what stands between {child.name} and
+              {floor.course.name === "Latin" ? "Latin I" : floor.course.name} is what stands between {child.name} and
               completing {floor.label}.
             </div>
             <div className={styles.floorRow}>

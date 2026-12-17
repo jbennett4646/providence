@@ -34,7 +34,7 @@ export type GateRecord = { courseId: string; grade: number; term: number; score:
 
 /** Order the day is taught in, and the order courses list on the dashboard. */
 export const SCHEDULE_ORDER = [
-  "bible", "memory", "arithmetic", "literature", "grammar", "spelling", "penmanship",
+  "bible", "memory", "phonics", "arithmetic", "literature", "grammar", "spelling", "penmanship",
   "latin", "history", "science", "finearts", "pe", "workshop", "hearth", "virtue",
 ];
 

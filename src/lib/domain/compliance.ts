@@ -25,7 +25,7 @@ export const GEORGIA: StateRules = {
   requiredDays: 180,
   minutesPerDay: 270,
   subjects: [
-    { name: "Reading", courses: ["literature", "memory"] },
+    { name: "Reading", courses: ["phonics", "literature", "memory"] },
     { name: "Language Arts", courses: ["grammar", "spelling", "penmanship"] },
     { name: "Mathematics", courses: ["arithmetic"] },
     { name: "Social Studies", courses: ["history"] },

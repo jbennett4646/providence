@@ -319,7 +319,7 @@ function ScreenMode({ child, ctx, rec, floorLabel, masthead }: { child: Child; c
           <div className={styles.tileGrid}>
             {required.map((r) => (
               <Link key={r.courseId} href={`/course/${r.courseId}`} className={styles.tile}>
-                <div className={styles.tileName}>{r.courseId === "latin" ? "Latin I" : r.name}</div>
+                <div className={styles.tileName}>{r.name === "Latin" ? "Latin I" : r.name}</div>
                 <div className={styles.tileBar}>
                   <div style={{ width: `${r.pct}%` }} />
                 </div>

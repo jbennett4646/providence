@@ -6,7 +6,7 @@ import { firstWeekOfTerm, isGateWeek, termOfWeek, WEEKS_PER_TERM } from "./year"
  * Weekly items missing from the delivered content. The prototype tolerates
  * these (it lists them as missing); new gaps should fail this test.
  */
-const KNOWN_GAPS = ["latin w29 C", "latin w34 C"];
+const KNOWN_GAPS = ["3 latin w29 C", "3 latin w34 C"];
 
 describe("year arithmetic", () => {
   it("maps weeks to terms", () => {
@@ -26,16 +26,21 @@ describe("year arithmetic", () => {
 });
 
 describe("course content", () => {
-  it("has Grade 3 loaded", () => {
-    expect(availableGrades()).toContain(3);
-    expect(getCourseIndex(4)).toEqual([]);
+  it("has Grades 1 to 5 loaded", () => {
+    expect(availableGrades()).toEqual([1, 2, 3, 4, 5]);
+    expect(getCourseIndex(6)).toEqual([]);
     expect(getCourse(3, "nope")).toBeNull();
   });
 
-  it("has 13 required courses and 2 electives in Grade 3", () => {
-    const index = getCourseIndex(3);
-    expect(index.filter((c) => !c.elective)).toHaveLength(13);
-    expect(index.filter((c) => c.elective).map((c) => c.id)).toEqual(["workshop", "hearth"]);
+  it("has 13 required courses in every grade, and the 2 electives from Grade 2", () => {
+    for (const grade of availableGrades()) {
+      const index = getCourseIndex(grade);
+      expect(index.filter((c) => !c.elective)).toHaveLength(13);
+      expect(index.filter((c) => c.elective).map((c) => c.id)).toEqual(grade === 1 ? [] : ["workshop", "hearth"]);
+      const ids = index.map((c) => c.id);
+      expect(ids.includes("phonics")).toBe(grade <= 2);
+      expect(ids.includes("latin")).toBe(grade >= 3);
+    }
   });
 
   for (const grade of availableGrades()) {
@@ -71,11 +76,11 @@ describe("course content", () => {
               for (const tr of course.tracks) {
                 const keys = w.items.filter((i) => i.track === tr.track).map((i) => i.key);
                 expect(keys.every((k) => tr.items.some((i) => i.key === k)), `week ${w.week} ${tr.track}`).toBe(true);
-                for (const k of tr.items.map((i) => i.key)) if (!keys.includes(k)) gaps.push(`${course.id} w${w.week} ${k}`);
+                for (const k of tr.items.map((i) => i.key)) if (!keys.includes(k)) gaps.push(`${grade} ${course.id} w${w.week} ${k}`);
               }
             }
           }
-          expect(gaps).toEqual(KNOWN_GAPS.filter((g) => g.startsWith(course.id + " ")));
+          expect(gaps).toEqual(KNOWN_GAPS.filter((g) => g.startsWith(`${grade} ${course.id} `)));
         });
 
         it("states a readable mastery line for each scored term check", () => {

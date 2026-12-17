@@ -9,7 +9,7 @@ export type NavItem = {
 
 export const topNav: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "Parent", href: "/parent", also: ["/course", "/calendar", "/settings"] },
+  { label: "Parent", href: "/parent", also: ["/course", "/texts", "/calendar", "/settings"] },
   { label: "Teaching", href: "/teaching" },
   { label: "Student · 6–12", href: "/student", muted: true },
   { label: "Records", href: "/records" },
@@ -21,6 +21,7 @@ export const parentNav: NavItem[] = [
   { label: "Teaching today", href: "/teaching" },
   { label: "Students", href: "/settings#children" },
   { label: "Course manuals", href: "/course" },
+  { label: "Texts library", href: "/texts" },
   { label: "Calendar", href: "/calendar" },
   { label: "Records", href: "/records" },
   { label: "Attendance", href: "/records#attendance" },

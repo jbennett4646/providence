@@ -3,7 +3,7 @@
 ## Overview
 Providence Home Academy (providence-home.academy) is a classical, parent-led homeschool program. Families teach from daily scripts, on screen or on paper, and the platform keeps their Georgia home-study records: 180 days, 4.5 hours a day, five required subjects, the Declaration of Intent and the annual progress report.
 
-The prototype covers a public marketing site, FAQ, parent dashboard, daily teaching, course manuals, calendar and records. Grade 3 course data is fully loaded: 13 required courses and 2 electives.
+The prototype covers a public marketing site, FAQ, parent dashboard, daily teaching, course manuals, calendar and records. Course data for Grades 1 to 5 is fully loaded: 13 required courses in each grade, and 2 electives from Grade 2.
 
 **Your job:** turn the proof of concept into a working app.
 1. Clean up and wire every interaction end to end.
@@ -118,7 +118,7 @@ The prototype files referred to here (`design/`) are kept outside this repositor
 - Settings: school days, holidays and flex-day limit, household preferences, children, plan and billing.
 - Sign-up, sign-in and onboarding: household → children → grade → placement → start date → paper/screen.
 - Declaration of Intent and annual report generation.
-- Grades K–2 and 4–12 content (same JSON schema).
+- Kindergarten and Grades 6–12 content (same JSON schema).
 
 ## Course data schema (`Grade 3/*.json`)
 - **`index.json`:** an array of `{ id, course, dash, file, number }`, in display order (01–15).

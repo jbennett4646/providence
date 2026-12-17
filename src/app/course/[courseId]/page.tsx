@@ -12,7 +12,8 @@ import { isGateWeek, termOfWeek } from "@/lib/content/year";
 import { isDailySimple, isSplit, itemBlocks, itemBlocksWithKeys, itemKey, itemTitle, missingQueueKeys, routineItem, trackOf } from "@/lib/domain/course";
 import { gradeLabel } from "@/lib/domain/grades";
 import { unlockedThrough } from "@/lib/domain/transitions";
-import { requireHousehold, selectedChild } from "@/server/session";
+import { textsForCourse } from "@/lib/content/texts";
+import { getSession, requireHousehold, selectedChild } from "@/server/session";
 import { householdContext, loadChildRecords } from "@/server/state";
 import { childProgress } from "@/server/views";
 import styles from "./page.module.css";
@@ -22,7 +23,9 @@ type Search = { tab?: string; item?: string };
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { courseId } = await params;
-  const c = getCourse(3, courseId);
+  const s = await getSession();
+  const child = s?.user.role === "parent" ? await selectedChild(s.household.children) : null;
+  const c = getCourse(child?.grade ?? 3, courseId) ?? getCourse(3, courseId);
   return { title: c ? c.course : "Course manual" };
 }
 
@@ -109,6 +112,7 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
   const gateText = gatesFor.map((g) => `Term ${g.term}: ${g.score != null ? `${g.score} of ${g.of}${g.pass ? ", mastery." : ", below mastery."}` : "recorded."}`).join(" ");
   const printDoc = tab === 0 ? "plan" : `t${tab}`;
   const name = child?.name ?? "Your child";
+  const texts = textsForCourse(course.grade, course.id);
 
   return (
     <main data-screen-label="Course manual" className={styles.screen}>
@@ -274,6 +278,17 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
                 </>
               )}
             </div>
+            {texts.length > 0 && (
+              <div className={cx(ui.card, styles.routine)} data-noprint="1">
+                <div className={styles.routineTitle}>Texts on the site</div>
+                <div className={styles.routineSub}>Named in this course’s manuals, to read here or print.</div>
+                {texts.map((t) => (
+                  <Link key={t.slug} href={`/texts/${t.slug}`} className={styles.textLink}>
+                    {t.title}
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </KeysProvider>

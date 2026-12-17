@@ -94,7 +94,7 @@ export default async function RecordsPage({ searchParams }: { searchParams: Prom
     ids
       .map((id) => rows.find((r) => r.courseId === id))
       .filter(Boolean)
-      .map((r) => `${r!.courseId === "latin" ? "Latin I" : r!.name} · ${r!.lessonLabel}`);
+      .map((r) => `${r!.name === "Latin" ? "Latin I" : r!.name} · ${r!.lessonLabel}`);
 
   return (
     <main data-screen-label="Records" data-print-page="1" className={styles.screen}>
@@ -286,7 +286,7 @@ export default async function RecordsPage({ searchParams }: { searchParams: Prom
               const c = getCourse(child.grade, r.courseId);
               return (
                 <div key={r.courseId} className={styles.tRow}>
-                  <span className={styles.tName}>{r.courseId === "latin" ? "Latin I" : r.name}</span>
+                  <span className={styles.tName}>{r.name === "Latin" ? "Latin I" : r.name}</span>
                   <span className={past ? styles.tDone : styles.tPending}>
                     {past ? `Complete · now in ${gradeLabel(r.grade)}` : `In progress · Term ${termOfWeek(r.week)} · Week ${r.week}`}
                   </span>

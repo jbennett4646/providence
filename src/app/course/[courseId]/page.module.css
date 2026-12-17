@@ -331,3 +331,15 @@
     padding: 18px 16px 14px;
   }
 }
+
+/* The course's readings in the texts library. */
+.textLink {
+  display: block;
+  padding: 5px 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--pa-ink);
+}
+.textLink:hover {
+  color: var(--pa-deep);
+}
