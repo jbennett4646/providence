@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Short public address for the marketing slides.
+  async rewrites() {
+    return [{ source: "/slides", destination: "/slides.pdf" }];
+  },
   // PGlite ships WebAssembly and data files; load it from node_modules rather than bundling it.
   serverExternalPackages: ["@electric-sql/pglite"],
   // Course content and migrations are read from disk at runtime.
