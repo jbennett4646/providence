@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@electric-sql/pglite"],
   // Course content and migrations are read from disk at runtime.
   outputFileTracingIncludes: {
-    "/**": ["./content/grade-*/**/*.json", "./drizzle/**/*", "./assets/fonts/*"],
+    "/**": ["./content/grade-*/**/*.json", "./drizzle/**/*", "./assets/fonts/*", "./assets/logo/*"],
     // The texts library is large; only the pages that read it carry it.
     "/texts/**": ["./content/texts/*.json"],
     "/course/**": ["./content/texts/index.json"],
