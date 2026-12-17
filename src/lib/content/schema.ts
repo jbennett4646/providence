@@ -22,7 +22,10 @@ export const checkBlock = z.object({ kind: z.literal("check"), text: z.string() 
 /** An answer key, shown only when answer keys are on. */
 export const answersBlock = z.object({ kind: z.literal("answers"), text: z.string() }).strict();
 
-export const block = z.discriminatedUnion("kind", [paragraphBlock, tableBlock, checkBlock, answersBlock]);
+/** Lines set exactly as written, in a fixed-width face (worked sums, sentence diagrams, pattern drills). */
+export const preBlock = z.object({ kind: z.literal("pre"), text: z.string() }).strict();
+
+export const block = z.discriminatedUnion("kind", [paragraphBlock, tableBlock, checkBlock, answersBlock, preBlock]);
 
 export const subsection = z.object({ title: z.string(), blocks: z.array(block) }).strict();
 

@@ -1,6 +1,6 @@
 import { eq, sql } from "drizzle-orm";
 import { beforeAll, describe, expect, it } from "vitest";
-import { getCourseIndex } from "@/lib/content/load";
+import { availableGrades, getCourseIndex } from "@/lib/content/load";
 import { importCatalog } from "./catalog";
 import { connect, connectPglite, migrate, type Db } from "./client";
 import { addChild, createHousehold, getHousehold, setElective } from "./households";
@@ -17,13 +17,13 @@ beforeAll(async () => {
 }, 30_000);
 
 describe("course catalog", () => {
-  it("imports every Grade 3 course, and re-imports without duplicating", async () => {
+  it("imports every grade's courses, and re-imports without duplicating", async () => {
     const before = await db.select().from(courses).where(eq(courses.grade, 3));
     expect(before.map((c) => c.id)).toEqual(getCourseIndex(3).map((c) => c.id));
     expect(before.filter((c) => c.elective).map((c) => c.id)).toEqual(["workshop", "hearth"]);
     await importCatalog(db);
     const after = await db.select().from(courses);
-    expect(after).toHaveLength(before.length);
+    expect(after).toHaveLength(availableGrades().reduce((n, g) => n + getCourseIndex(g).length, 0));
   });
 });
 

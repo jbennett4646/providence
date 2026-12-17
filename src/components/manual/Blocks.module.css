@@ -121,6 +121,22 @@
   color: var(--pa-text-1);
 }
 
+/* Worked sums and diagrams: spacing is kept, and wide ones scroll on a phone. */
+.pre,
+.bPre {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 13.5px;
+  line-height: 1.45;
+  white-space: pre;
+  overflow-x: auto;
+  margin: 0 0 14px;
+}
+.bPre {
+  font-size: 14px;
+  color: var(--pa-ink);
+  break-inside: avoid;
+}
+
 /* Booklet (print) styles. */
 .bP {
   font-family: var(--pa-font-display);

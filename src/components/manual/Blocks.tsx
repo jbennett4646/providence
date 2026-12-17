@@ -4,6 +4,7 @@ import styles from "./Blocks.module.css";
 
 /** A table's first row is a header only when every cell is short; otherwise it's data. */
 function tableShape(b: Extract<Block, { kind: "table" }>) {
+  if (b.head.length === 0) return { head: null, rows: b.rows };
   const hasHead = b.head.every((c) => c.length < 30);
   return { head: hasHead ? b.head : null, rows: hasHead ? b.rows : [b.head, ...b.rows] };
 }
@@ -29,6 +30,7 @@ export function Blocks({ blocks, highlightTerm, print }: BlocksProps) {
               {b.text}
             </div>
           );
+        if (b.kind === "pre") return <pre key={i} className={s(styles.pre, styles.bPre)}>{b.text}</pre>;
         if (b.kind === "answers") return print ? null : <AnswerKey key={i} text={b.text} />;
         const t = tableShape(b);
         const hi = highlightTerm ? new RegExp(`^${highlightTerm} \\(`) : null;

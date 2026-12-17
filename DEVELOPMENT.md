@@ -76,3 +76,18 @@ See `.env.example` for every variable.
 - `src/lib/domain/`: pure, tested rules: dates, federal holidays, the 180-day calendar, course helpers and mastery lines, term-check transitions and term locking, the floor rule, attendance, the streak, the daily sententia, and per-state compliance config (`compliance.ts`, Georgia only for now).
 - `src/server/mutations.ts`: every change as a database operation (recording items, undo, term checks, review weeks, paper check-ins, attendance, calendar, settings). `src/app/actions.ts` wraps each as a server action that checks the child belongs to the household.
 - `src/server/teaching.ts`, `views.ts`, `state.ts`: what each screen shows, built from the record and the course content.
+
+## Adding a grade, and the texts library
+
+Grades 1, 2, 4 and 5 and the texts library are built from the academy's own files (Word manuals and plain-text books, kept outside this repository) by scripts that need only Python 3:
+
+```
+MANUALS=<folder holding "Grade 1", "Grade 2", …> python3 scripts/content/build.py 4 content/grade-4
+MANUALS=<same folder> python3 scripts/content/verify.py 1245
+python3 scripts/content/texts.py <Texts folder> content
+```
+
+- `build.py` turns one grade's manuals into the course JSON. `verify.py` lists any word of a manual that did not reach the site.
+- `content/texts/` holds one file per hosted text and an `index.json` (title, byline, source, parts, and the courses that name it). Run `texts.py` after `build.py`, since it finds which manuals name each text.
+- `/texts` lists and searches the library; `/texts/<slug>` shows a text's contents, and `?part=n` one chapter. Texts of up to 60,000 words also have `?part=all`. Like the manuals, the library is for signed-in families. `src/lib/content/texts.ts` loads it.
+- Edit the source files and rebuild rather than editing the JSON by hand. Grade 3's JSON came with the handoff and was not built by these scripts.

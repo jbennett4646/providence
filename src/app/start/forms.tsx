@@ -70,7 +70,7 @@ export function AddChildForm() {
               </option>
             ))}
           </select>
-          <span className={styles.hint}>Grade 3 manuals are loaded now; other grades follow.</span>
+          <span className={styles.hint}>Manuals for Grades 1 to 5 are loaded now; other grades follow.</span>
         </label>
       </div>
       {state.error && <p className={styles.error}>{state.error}</p>}
