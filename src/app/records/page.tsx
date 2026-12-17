@@ -14,6 +14,8 @@ import { GUIDE_HREF } from "@/server/readiness";
 import { requireHousehold, selectedChild } from "@/server/session";
 import { householdContext, loadChildRecords } from "@/server/state";
 import { childProgress, isScored, liveCourses } from "@/server/views";
+import { childCertificates } from "@/server/certificate";
+import { gradeInWords } from "@/lib/domain/certificate";
 import { IncompleteSwitch, PrintTranscript } from "./client";
 import styles from "./page.module.css";
 
@@ -47,6 +49,7 @@ export default async function RecordsPage({ searchParams }: { searchParams: Prom
   const att = summarize(rec.attendance, ctx.minutesPerDay, child.priorDays);
   const standing = overallStanding(child.gates.map((g) => ({ ...g })));
   const live = liveCourses(child);
+  const certs = childCertificates(child);
   const href = (t: string, inc = incompleteOnly) => `/records?tab=${t}${inc ? "&incomplete=1" : ""}`;
 
   // The work log: items recorded, term checks, and what's still open this week.
@@ -113,6 +116,17 @@ export default async function RecordsPage({ searchParams }: { searchParams: Prom
             </Link>
           </div>
         </div>
+
+        {certs.length > 0 && (
+          <div data-noprint="1" className={styles.certs}>
+            <span className={styles.certsLabel}>Certificates of completion</span>
+            {certs.map((g) => (
+              <a key={g} className={cx(ui.btn)} href={`/api/certificate?child=${child.id}&grade=${g}`} target="_blank" rel="noopener">
+                Print {gradeInWords(g)}
+              </a>
+            ))}
+          </div>
+        )}
 
         <div data-noprint="1" className={styles.tabs}>
           {[
