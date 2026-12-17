@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { getDb } from "@/db/client";
 import { addChild as addChildDb, setElective } from "@/db/households";
 import { calendarBreaks, children, enrollments, households } from "@/db/schema";
-import { getCourse } from "@/lib/content/load";
+import { availableGrades, getCourse } from "@/lib/content/load";
 import { firstWeekOfTerm } from "@/lib/content/year";
 import { defaultBreaks, MON_FRI, MON_SAT } from "@/lib/domain/calendar";
 import { isDateKey } from "@/lib/domain/dates";
@@ -30,7 +30,7 @@ export async function addChild(_prev: StepState, form: FormData): Promise<StepSt
   const name = String(form.get("name") ?? "").trim().slice(0, 40);
   const grade = Number(form.get("grade"));
   if (!name) return { error: "Add your child’s name." };
-  if (!Number.isInteger(grade) || grade < 0 || grade > 12) return { error: "Choose a grade." };
+  if (!availableGrades().includes(grade)) return { error: "Choose a grade." };
   await addChildDb(await getDb(), h.id, { name, grade });
   revalidatePath("/start");
   return {};

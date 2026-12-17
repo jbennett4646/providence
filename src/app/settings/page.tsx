@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { cx, ui } from "@/components/ui/Controls";
 import { MON_SAT } from "@/lib/domain/calendar";
+import { availableGrades } from "@/lib/content/load";
 import { gradeLabel } from "@/lib/domain/grades";
 import { getDb } from "@/db/client";
 import { PLANS, subscriptionOpen } from "@/lib/domain/billing";
@@ -41,7 +42,7 @@ export default async function SettingsPage() {
             <ChildForm key={c.id} id={c.id} name={c.name} grade={gradeLabel(c.grade)} mode={c.mode} priorDays={c.priorDays} canRemove={h.children.length > 1} />
           ))}
           <div className={styles.label}>Add a child</div>
-          <AddChildForm />
+          <AddChildForm grades={availableGrades()} />
         </section>
 
         <section className={cx(ui.card, styles.box)}>

@@ -91,7 +91,7 @@ export function ChildForm({ id, name, grade, mode, priorDays, canRemove }: Child
   );
 }
 
-export function AddChildForm() {
+export function AddChildForm({ grades }: { grades: number[] }) {
   const [s, action, pending] = useActionState<FormState, FormData>(addChild, {});
   const [key, setKey] = useState(0);
   return (
@@ -110,7 +110,7 @@ export function AddChildForm() {
       <label className={styles.fieldNarrow}>
         <span className={styles.label}>Grade</span>
         <select className={ui.input} name="grade" defaultValue={3}>
-          {Array.from({ length: 13 }, (_, g) => (
+          {grades.map((g) => (
             <option key={g} value={g}>
               {gradeLabel(g)}
             </option>

@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getDb } from "@/db/client";
 import { addChild as addChildDb, setElective } from "@/db/households";
+import { availableGrades } from "@/lib/content/load";
 import { EXTRA_OPTIONS } from "@/lib/domain/attendance";
 import { isDateKey, todayIn } from "@/lib/domain/dates";
 import { READINESS_GRADE, READINESS_TEST } from "@/lib/domain/readiness";
@@ -29,8 +30,6 @@ async function childCtx(childId: string) {
   const { household: h, child } = await requireOwnChild(childId);
   return { h, child, db: await getDb(), today: todayIn(h.timezone) };
 }
-
-const GRADES = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
 
 function str(form: FormData, key: string, max = 80): string {
   return String(form.get(key) ?? "").trim().slice(0, max);
@@ -72,7 +71,7 @@ export async function addChild(_prev: FormState, form: FormData): Promise<FormSt
   const grade = Number(form.get("grade"));
   const mode = form.get("mode") === "paper" ? "paper" : "screen";
   if (!name) return { error: "Add a name." };
-  if (!GRADES.has(grade)) return { error: "Choose a grade." };
+  if (!availableGrades().includes(grade)) return { error: "Choose a grade." };
   const child = await addChildDb(await getDb(), h.id, { name, grade, mode });
   await setChildCookie(child.id);
   refresh();
