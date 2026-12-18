@@ -67,3 +67,46 @@ export function CertificateDoc({ name, gradeWords, date }: { name: string; grade
     </Document>
   );
 }
+
+/** The last grade of the academy: finishing it earns the diploma. */
+export const DIPLOMA_GRADE = 12;
+
+const d = StyleSheet.create({
+  outer: { flex: 1, borderWidth: 3.5, borderColor: GOLD, padding: 6 },
+  title: { fontSize: 58, fontWeight: 500, letterSpacing: 2, marginBottom: 10 },
+  sign: { flexDirection: "row", gap: 70, marginTop: 34, alignItems: "flex-end" },
+  line: { width: 210, borderTopWidth: 0.75, borderTopColor: INK, paddingTop: 5, fontFamily: "Franklin", fontSize: 8, letterSpacing: 1.4, textTransform: "uppercase", color: GREY, textAlign: "center" },
+  col: { width: 210 },
+  dateValue: { fontSize: 13, textAlign: "center", marginBottom: 4 },
+});
+
+export function DiplomaDoc({ name, date }: { name: string; date: string }) {
+  return (
+    <Document title={`Diploma · ${name}`} author="Providence Home Academy">
+      <Page size="LETTER" orientation="landscape" style={s.page}>
+        <View style={d.outer}>
+          <View style={s.inner}>
+            {/* eslint-disable-next-line jsx-a11y/alt-text -- react-pdf Image takes no alt */}
+            <Image src={LOGO} style={s.logo} />
+            <Text style={d.title}>Diploma</Text>
+            <Text style={s.lead}>This certifies that</Text>
+            <Text style={s.name}>{name}</Text>
+            <Text style={s.body}>
+              {"has completed the course of study of Providence Home Academy\nthrough "}
+              <Text style={s.grade}>Grade Twelve</Text> and is therefore awarded this diploma of graduation.
+            </Text>
+            <View style={d.sign}>
+              <View style={d.col}>
+                <Text style={d.line}>Parent · Administrator</Text>
+              </View>
+              <View style={d.col}>
+                <Text style={d.dateValue}>{date}</Text>
+                <Text style={d.line}>Date of graduation</Text>
+              </View>
+            </View>
+          </View>
+        </View>
+      </Page>
+    </Document>
+  );
+}
