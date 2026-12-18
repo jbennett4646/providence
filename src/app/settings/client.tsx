@@ -1,17 +1,18 @@
 "use client";
 
 import { useActionState, useState, useTransition } from "react";
-import { addChild, removeChild, setMode, updateChild, updateHousehold, type FormState } from "@/app/actions";
+import { addChild, removeChild, setMode, updateChild, updateHousehold, updatePlacement, type FormState } from "@/app/actions";
 import { changePassword, removeStudentLogin, setStudentLogin } from "@/app/auth-actions";
 import { cx, ui } from "@/components/ui/Controls";
 import { gradeLabel } from "@/lib/domain/grades";
+import { CourseSelects, type PlacementCourseView } from "@/components/placement/CourseSelects";
 import styles from "./page.module.css";
 
 const STATES = "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" ");
 
 function Saved({ state }: { state: FormState }) {
   if (state.error) return <span className={styles.error}>{state.error}</span>;
-  if (state.ok) return <span className={styles.saved}>Saved</span>;
+  if (state.ok) return <span className={styles.saved}>{state.message ?? "Saved"}</span>;
   return null;
 }
 
@@ -57,6 +58,7 @@ export function ChildForm({ id, name, grade, mode, priorDays, canRemove }: Child
       </label>
       <label className={styles.fieldNarrow}>
         <span className={styles.label}>Days taught before joining</span>
+        <span className={styles.hint}>Counts toward the 180 days. To move lessons, use Placement below.</span>
         <input className={ui.input} type="number" name="priorDays" min={0} max={180} defaultValue={priorDays} />
       </label>
       <div className={styles.fieldNarrow}>
@@ -178,6 +180,24 @@ export function StudentLoginForm({ childId, name, username }: { childId: string;
             Remove login
           </button>
         )}
+        <Saved state={s} />
+      </div>
+    </form>
+  );
+}
+
+export function PlacementSettings({ id, name, grade, courses }: { id: string; name: string; grade: string; courses: PlacementCourseView[] }) {
+  const [s, action, pending] = useActionState<FormState, FormData>(updatePlacement.bind(null, id), {});
+  return (
+    <form action={action} className={styles.placement}>
+      <div className={styles.label}>
+        {name} · base grade {grade}
+      </div>
+      <CourseSelects childId={id} courses={courses} />
+      <div className={styles.placementActions}>
+        <button type="submit" className={cx(ui.btn, ui.outline)} disabled={pending}>
+          {pending ? "Saving…" : "Save placement"}
+        </button>
         <Saved state={s} />
       </div>
     </form>

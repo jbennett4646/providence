@@ -5,16 +5,17 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getDb } from "@/db/client";
 import { addChild as addChildDb, setElective } from "@/db/households";
-import { calendarBreaks, children, enrollments, households } from "@/db/schema";
+import { calendarBreaks, children, households } from "@/db/schema";
 import { availableGrades, getCourse } from "@/lib/content/load";
-import { firstWeekOfTerm } from "@/lib/content/year";
+import { priorDaysForWeek, termForWeek } from "@/lib/domain/placement";
+import { parseChoice, placeCourse, placementCourses } from "@/server/placement";
 import { defaultBreaks, MON_FRI, MON_SAT } from "@/lib/domain/calendar";
 import { isDateKey } from "@/lib/domain/dates";
 import { householdHasAccess, requireParent } from "@/server/session";
 
 /*
- * The onboarding steps after the account exists. Placement may only change
- * before onboarding is finished; afterwards positions move by teaching.
+ * The onboarding steps after the account exists. Placement can be changed
+ * later from Settings too.
  */
 
 export type StepState = { error?: string };
@@ -45,22 +46,24 @@ export async function removeChild(childId: string) {
 export async function savePlacement(form: FormData) {
   const h = await onboarding();
   const db = await getDb();
+  const how = String(form.get("how") ?? "new");
+  const week = Math.max(1, Math.min(36, Math.floor(Number(form.get("week")) || 1)));
   for (const child of h.children) {
+    for (const c of placementCourses(child)) {
+      const choice =
+        how === "custom"
+          ? parseChoice(form.get(`place:${child.id}:${c.id}`))
+          : { grade: child.grade, term: how === "partway" ? termForWeek(week) : 1 };
+      if (choice) await placeCourse(db, child, c.id, choice.grade, choice.term);
+    }
+    if (how === "partway") {
+      await db.update(children).set({ priorDays: priorDaysForWeek(week, h.schoolDays.length || 5) }).where(eq(children.id, child.id));
+    }
     for (const e of child.enrollments) {
       const course = getCourse(e.grade, e.courseId);
-      if (!course) continue;
-      if (course.elective) {
-        const on = form.get(`el:${child.id}:${e.courseId}`) === "on";
-        if (on !== e.active) await setElective(db, child.id, e.courseId, on);
-        continue;
-      }
-      const term = Number(form.get(`term:${child.id}:${e.courseId}`));
-      if (Number.isInteger(term) && term >= 1 && term <= 6) {
-        await db
-          .update(enrollments)
-          .set({ pos: firstWeekOfTerm(term) })
-          .where(and(eq(enrollments.childId, child.id), eq(enrollments.grade, e.grade), eq(enrollments.courseId, e.courseId)));
-      }
+      if (!course?.elective) continue;
+      const on = form.get(`el:${child.id}:${e.courseId}`) === "on";
+      if (on !== e.active) await setElective(db, child.id, e.courseId, on);
     }
     // Electives switched on for the first time.
     for (const key of form.keys()) {

@@ -85,6 +85,8 @@ export type Floor = {
   requiredCount: number;
   /** Weeks left in the floor course. */
   weeksRemaining: number;
+  /** Required courses already in a later grade. */
+  aheadCount: number;
 };
 
 export type Progress = { rows: SubjectRow[]; floor: Floor | null };
@@ -143,6 +145,7 @@ export function progress(courses: CourseRef[], placements: Placement[], gates: G
       openCount: atFloor.length,
       requiredCount: required.length,
       weeksRemaining: WEEKS_PER_YEAR - floorRow.week + 1,
+      aheadCount: required.filter((r) => r.ahead).length,
     },
   };
 }
@@ -162,4 +165,10 @@ export function overallStanding(gates: GateRecord[]): { label: string; note: str
     label: "Reviewing",
     note: `${below} term check${below === 1 ? "" : "s"} below the mastery line, each followed by a review week`,
   };
+}
+
+/** "Grade 2 in progress", or "Grade 2 in progress · ahead in 3 subjects". */
+export function inProgressLabel(floor: Pick<Floor, "label" | "aheadCount">): string {
+  const n = floor.aheadCount;
+  return `${floor.label} in progress${n ? ` · ahead in ${n} subject${n === 1 ? "" : "s"}` : ""}`;
 }

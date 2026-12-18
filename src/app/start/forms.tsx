@@ -9,6 +9,7 @@ import { cx, ui } from "@/components/ui/Controls";
 import { gradeLabel } from "@/lib/domain/grades";
 import { addChild, removeChild, saveCalendar, type StepState } from "./actions";
 import own from "./page.module.css";
+import { CourseSelects, type PlacementCourseView } from "@/components/placement/CourseSelects";
 
 const STATES = "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" ");
 
@@ -70,6 +71,7 @@ export function AddChildForm({ grades }: { grades: number[] }) {
               </option>
             ))}
           </select>
+          <span className={styles.hint}>Their lowest subject. Courses can be placed ahead on the next step.</span>
         </label>
       </div>
       {state.error && <p className={styles.error}>{state.error}</p>}
@@ -149,5 +151,80 @@ export function ModeChoice({ id, name, initial }: { id: string; name: string; in
         </button>
       </div>
     </div>
+  );
+}
+
+type PlaceKid = {
+  id: string;
+  name: string;
+  grade: string;
+  courses: PlacementCourseView[];
+  electives: { id: string; name: string; on: boolean }[];
+  note?: string;
+};
+
+/** Placement: one question for the whole household, or each course placed by hand. */
+export function PlacementForm({ kids, action }: { kids: PlaceKid[]; action: (f: FormData) => void }) {
+  const [how, setHow] = useState<"new" | "partway" | "custom">("new");
+  const [week, setWeek] = useState(1);
+  const term = Math.floor((Math.max(1, Math.min(36, week)) - 1) / 6) + 1;
+  const choices = [
+    ["new", "We’re starting a new school year", "Every course starts at Week 1."],
+    ["partway", "We’re joining partway through the year", "Tell us the week you’re in, and every course starts at the beginning of that term."],
+    ["custom", "I’ll place each course myself", "For a child who is ahead in some subjects. Any course can start in a later grade, never an earlier one."],
+  ] as const;
+  return (
+    <form action={action}>
+      <input type="hidden" name="how" value={how} />
+      <div className={cx(ui.card, own.place)}>
+        {choices.map(([k, label, hint]) => (
+          <label key={k} className={own.howRow}>
+            <input type="radio" name="howPick" checked={how === k} onChange={() => setHow(k)} />
+            <span>
+              <span className={own.howLabel}>{label}</span>
+              <span className={own.listNote}>{hint}</span>
+            </span>
+          </label>
+        ))}
+        {how === "partway" && (
+          <label className={own.howWeek}>
+            <span className={styles.label}>Week of the school year you’re in now</span>
+            <input className={cx(ui.input, own.priorInput)} type="number" name="week" min={1} max={36} value={week} onChange={(e) => setWeek(Number(e.target.value) || 1)} />
+            <span className={own.listNote}>
+              Week {Math.max(1, Math.min(36, week))} falls in Term {term}, so every course starts at Week {(term - 1) * 6 + 1}. The days already taught are filled in for
+              you on the next step.
+            </span>
+          </label>
+        )}
+      </div>
+      {kids.map((c) => (
+        <div key={c.id} className={cx(ui.card, own.place)}>
+          <div className={own.placeName}>
+            {c.name} · {c.grade}
+          </div>
+          {c.note && <p className={own.listNote}>{c.note}</p>}
+          {how === "custom" && <CourseSelects childId={c.id} courses={c.courses} />}
+          {c.electives.length > 0 && (
+            <div className={own.electives}>
+              <div className={styles.label}>Electives · optional, not graded</div>
+              {c.electives.map((x) => (
+                <label key={x.id} className={own.elective}>
+                  <input type="checkbox" name={`el:${c.id}:${x.id}`} defaultChecked={x.on} />
+                  {x.name}
+                </label>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+      <div className={own.next}>
+        <Link href="/start?step=children" className={ui.quiet}>
+          Back
+        </Link>
+        <button type="submit" className={cx(ui.btn, ui.dark)}>
+          Continue to the school year
+        </button>
+      </div>
+    </form>
   );
 }

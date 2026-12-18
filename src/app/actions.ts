@@ -9,6 +9,7 @@ import { EXTRA_OPTIONS } from "@/lib/domain/attendance";
 import { isDateKey, todayIn } from "@/lib/domain/dates";
 import { READINESS_GRADE, READINESS_TEST } from "@/lib/domain/readiness";
 import * as m from "@/server/mutations";
+import { parseChoice, placeCourse, placementCourses } from "@/server/placement";
 import { readinessToday } from "@/server/readiness";
 import { currentHousehold, requireOwnChild, setChildCookie } from "@/server/session";
 import { householdContext } from "@/server/state";
@@ -63,7 +64,7 @@ export async function dismissWeekNote() {
   refresh();
 }
 
-export type FormState = { error?: string; ok?: boolean };
+export type FormState = { error?: string; ok?: boolean; message?: string };
 
 export async function addChild(_prev: FormState, form: FormData): Promise<FormState> {
   const h = await household();
@@ -86,6 +87,25 @@ export async function updateChild(childId: string, _prev: FormState, form: FormD
   await m.updateChild(db, childId, { name, priorDays });
   refresh();
   return { ok: true };
+}
+
+/** Settings: move any of a child's required courses to a grade (base and up) and term. Only courses that change move. */
+export async function updatePlacement(childId: string, _prev: FormState, form: FormData): Promise<FormState> {
+  const { db, child } = await childCtx(childId);
+  let moved = 0;
+  for (const c of placementCourses(child)) {
+    const v = String(form.get(`place:${childId}:${c.id}`) ?? "");
+    const choice = parseChoice(v);
+    if (!choice || v === c.current) continue;
+    try {
+      await placeCourse(db, child, c.id, choice.grade, choice.term);
+      moved++;
+    } catch {
+      return { error: `${c.name} can’t be placed there.` };
+    }
+  }
+  refresh();
+  return { ok: true, message: moved ? `${moved} course${moved === 1 ? "" : "s"} moved.` : "Nothing changed." };
 }
 
 export async function removeChild(childId: string) {

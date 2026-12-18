@@ -153,3 +153,23 @@
   line-height: 1.55;
   color: var(--pa-text-3);
 }
+.howRow {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 0;
+  cursor: pointer;
+}
+.howRow input {
+  margin-top: 4px;
+}
+.howLabel {
+  display: block;
+  font-weight: 500;
+}
+.howWeek {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 0 4px 28px;
+}
