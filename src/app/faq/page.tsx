@@ -15,15 +15,19 @@ const groups: Group[] = [
     items: [
       {
         q: "Can we join in the middle of the year?",
-        a: "Yes. Your school year begins the day you start, and the calendar lays out 36 weeks from there. If you are switching from another program, enter the days you have already taught and your 180-day count carries over.",
+        a: "Yes. During setup, choose “joining partway through the year” and enter the week you’re in. Every course starts at the beginning of that term (Week 14 is in Term 3, so courses start at Week 13), and the days already taught are filled in so your 180-day count carries over. The days count attendance only; it’s the week that places the lessons.",
       },
       {
         q: "Where will my child start?",
-        a: "A short placement check in each subject shows where your child stands. A child who is ahead begins at a later term; one who needs a firmer footing begins at the start. Each subject is placed on its own.",
+        a: "Most children start every course at Week 1, or at the term you’re in if you join partway through the year. If you know your child has already covered part of a course, read the term’s “at a glance” page in the manual and place the course yourself. The first term check shows quickly if a placement is off, and you can change it at any time in Settings.",
       },
       {
         q: "What if my child is ahead in one subject and behind in another?",
-        a: "That is normal, and the program is built for it. Each subject keeps its own place, so a child can be in Term 4 of Arithmetic and Term 2 of Latin. A grade is certified only when every required subject for it is finished.",
+        a: "That is normal, especially for children coming from public school, and you can mix grade levels by subject. Set your child’s grade to their lowest subject, then place any course ahead: Grade 2 Arithmetic with Grade 4 Literature, for example. Courses never go below that grade. A grade is certified only when every required subject for it is finished, so the record never claims more than your child has done, while the courses that are ahead keep moving.",
+      },
+      {
+        q: "Should Bible start from the beginning?",
+        a: "Each grade’s Bible course is a full year of its own, written for that age, so a child new to it can simply start at Term 1 of their grade. Nothing from earlier grades is needed first.",
       },
       {
         q: "Do I need teaching experience?",

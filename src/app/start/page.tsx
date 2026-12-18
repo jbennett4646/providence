@@ -5,13 +5,13 @@ import styles from "@/components/auth/Auth.module.css";
 import { Screen } from "@/components/Screen";
 import { cx, ui } from "@/components/ui/Controls";
 import { availableGrades, getCourse, getCourseIndex } from "@/lib/content/load";
-import { termOfWeek } from "@/lib/content/year";
+import { placementCourses } from "@/server/placement";
 import { MON_SAT } from "@/lib/domain/calendar";
 import { todayIn } from "@/lib/domain/dates";
 import { gradeLabel } from "@/lib/domain/grades";
 import { getSession } from "@/server/session";
 import { savePlacement, finish } from "./actions";
-import { AccountForm, AddChildForm, CalendarForm, ModeChoice, RemoveChild } from "./forms";
+import { AccountForm, AddChildForm, CalendarForm, ModeChoice, PlacementForm, RemoveChild } from "./forms";
 import own from "./page.module.css";
 
 export const metadata: Metadata = { title: "Set up your household" };
@@ -104,68 +104,25 @@ export default async function StartPage({ searchParams }: { searchParams: Promis
             <div className={styles.kicker}>Placement</div>
             <h1 className={styles.title}>Where each course starts</h1>
             <p className={styles.lede}>
-              Each course starts at the term your child is ready for. Most children start every course at Term 1. If a child has already covered part of a course, read the
-              term’s “at a glance” page in the manual and start at the first term they can’t yet do. The term checks will show quickly if a placement is off.
+              Choose where the courses start. Each child’s grade is their base: courses can start there or in a later grade, never an earlier one. If a child is behind
+              in a subject, go back and set their grade to that subject’s level, then place the other courses ahead. You can change any of this later in Settings.
             </p>
-            <form action={savePlacement}>
-              {h.children.map((c) => {
+            <PlacementForm
+              action={savePlacement}
+              kids={h.children.map((c) => {
                 const index = getCourseIndex(c.grade);
-                if (!index.length)
-                  return (
-                    <div key={c.id} className={cx(ui.card, own.place)}>
-                      <div className={own.placeName}>{c.name}</div>
-                      <p className={own.listNote}>{gradeLabel(c.grade)} manuals aren’t loaded yet; placement opens when they are.</p>
-                    </div>
-                  );
-                return (
-                  <div key={c.id} className={cx(ui.card, own.place)}>
-                    <div className={own.placeName}>
-                      {c.name} · {gradeLabel(c.grade)}
-                    </div>
-                    {index
-                      .filter((x) => !x.elective)
-                      .map((x) => {
-                        const course = getCourse(c.grade, x.id)!;
-                        const e = c.enrollments.find((en) => en.courseId === x.id);
-                        return (
-                          <label key={x.id} className={own.placeRow}>
-                            <span className={own.placeCourse}>{course.course}</span>
-                            <select className={cx(ui.input, own.placeSelect)} name={`term:${c.id}:${x.id}`} defaultValue={termOfWeek(Math.min(e?.pos ?? 1, 36))}>
-                              {course.terms.map((t) => (
-                                <option key={t.term} value={t.term}>
-                                  Term {t.term}
-                                  {t.title ? ` · ${t.title.length > 48 ? t.title.slice(0, 46) + "…" : t.title}` : ""}
-                                </option>
-                              ))}
-                            </select>
-                          </label>
-                        );
-                      })}
-                    {index.some((x) => x.elective) && (
-                      <div className={own.electives}>
-                        <div className={styles.label}>Electives · optional, not graded</div>
-                        {index
-                          .filter((x) => x.elective)
-                          .map((x) => (
-                            <label key={x.id} className={own.elective}>
-                              <input type="checkbox" name={`el:${c.id}:${x.id}`} defaultChecked={c.enrollments.some((e) => e.courseId === x.id && e.active)} />
-                              {getCourse(c.grade, x.id)!.course}
-                            </label>
-                          ))}
-                      </div>
-                    )}
-                  </div>
-                );
+                return {
+                  id: c.id,
+                  name: c.name,
+                  grade: gradeLabel(c.grade),
+                  courses: index.length ? placementCourses(c) : [],
+                  note: index.length ? undefined : `${gradeLabel(c.grade)} manuals aren’t loaded yet; placement opens when they are.`,
+                  electives: index
+                    .filter((x) => x.elective)
+                    .map((x) => ({ id: x.id, name: getCourse(c.grade, x.id)!.course, on: c.enrollments.some((e) => e.courseId === x.id && e.active) })),
+                };
               })}
-              <div className={own.next}>
-                <Link href="/start?step=children" className={ui.quiet}>
-                  Back
-                </Link>
-                <button type="submit" className={cx(ui.btn, ui.dark)}>
-                  Continue to the school year
-                </button>
-              </div>
-            </form>
+            />
           </>
         )}
 
@@ -175,7 +132,7 @@ export default async function StartPage({ searchParams }: { searchParams: Promis
             <h1 className={styles.title}>When school starts</h1>
             <p className={styles.lede}>
               The year starts on your first day here and runs 180 school days, around federal holidays and the usual breaks (you can change both on the calendar). Joining
-              midyear? Start today, and enter the school days each child was already taught this year.
+              midyear? Start today. The school days each child was already taught this year count toward the 180; check the number below.
             </p>
             <CalendarForm
               start={h.calStart ?? today}

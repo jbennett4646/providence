@@ -11,7 +11,7 @@ import { Switch } from "@/components/ui/Switch";
 import { isGateWeek, termOfWeek } from "@/lib/content/year";
 import { summarize } from "@/lib/domain/attendance";
 import { addDays, fmtDayMonth, fmtKicker, fmtLong, fmtShort, yearOf, daysBetween } from "@/lib/domain/dates";
-import { gradeLabel, progymStage } from "@/lib/domain/progress";
+import { gradeLabel, inProgressLabel, progymStage } from "@/lib/domain/progress";
 import { sententiaFor } from "@/lib/domain/sententia";
 import { firstSentence, masteryInfo } from "@/lib/domain/course";
 import { declarationStatus } from "@/server/forms/model";
@@ -37,7 +37,7 @@ export default async function ParentDashboard() {
 
   const tabs = household.children.map((c) => {
     const p = childProgress(c);
-    return { id: c.id, name: c.name, grade: `${p.floor ? p.floor.label : gradeLabel(c.grade)} in progress` };
+    return { id: c.id, name: c.name, grade: p.floor ? inProgressLabel(p.floor) : `${gradeLabel(c.grade)} in progress` };
   });
 
   const yearTitle = `School year ${yearOf(cal.start)}–${String(yearOf(cal.start) + 1).slice(2)}`;

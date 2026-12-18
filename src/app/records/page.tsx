@@ -8,7 +8,7 @@ import { dayMinutes, summarize } from "@/lib/domain/attendance";
 import { itemKey, itemTitle } from "@/lib/domain/course";
 import { addDays, fmtDayMonth, fmtLong, weekStart, WEEKDAYS } from "@/lib/domain/dates";
 import { isTestingGrade } from "@/lib/domain/compliance";
-import { gradeLabel, overallStanding, progymStage } from "@/lib/domain/progress";
+import { gradeLabel, inProgressLabel, overallStanding, progymStage } from "@/lib/domain/progress";
 import { READINESS_GRADE, READINESS_TEST } from "@/lib/domain/readiness";
 import { GUIDE_HREF } from "@/server/readiness";
 import { requireHousehold, selectedChild } from "@/server/session";
@@ -105,7 +105,7 @@ export default async function RecordsPage({ searchParams }: { searchParams: Prom
         <div data-noprint="1" className={styles.head}>
           <div>
             <div className={ui.kicker}>
-              {child.name} · {floorLabel} in progress
+              {child.name} · {floor ? inProgressLabel(floor) : `${floorLabel} in progress`}
             </div>
             <h1 className={styles.title}>Records &amp; proof of learning</h1>
           </div>

@@ -10,7 +10,9 @@ import { STUDENT_GRADE, studentLogins } from "@/server/auth/accounts";
 import { billingEnabled } from "@/server/billing/stripe";
 import { requireHousehold, requireParent } from "@/server/session";
 import { SchoolDaysChoice } from "../calendar/client";
-import { AddChildForm, ChildForm, HouseholdForm, PasswordForm, StudentLoginForm } from "./client";
+import { AddChildForm, ChildForm, HouseholdForm, PasswordForm, PlacementSettings, StudentLoginForm } from "./client";
+import { placementCourses } from "@/server/placement";
+import { getCourseIndex } from "@/lib/content/load";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = { title: "Settings" };
@@ -43,6 +45,20 @@ export default async function SettingsPage() {
           ))}
           <div className={styles.label}>Add a child</div>
           <AddChildForm grades={availableGrades()} />
+        </section>
+
+        <section id="placement" className={cx(ui.card, styles.box)}>
+          <div className={styles.boxTitle}>Placement</div>
+          <div className={styles.boxSub}>
+            Where each course is. A course can sit at the child’s base grade or any later grade, never an earlier one. Moving a course starts it at the first week
+            of the term you choose; grades it moves past count as finished in that course. Days taught before joining (above) count attendance only and don’t
+            move the courses.
+          </div>
+          {h.children
+            .filter((c) => getCourseIndex(c.grade).length)
+            .map((c) => (
+              <PlacementSettings key={c.id} id={c.id} name={c.name} grade={gradeLabel(c.grade)} courses={placementCourses(c)} />
+            ))}
         </section>
 
         <section className={cx(ui.card, styles.box)}>
