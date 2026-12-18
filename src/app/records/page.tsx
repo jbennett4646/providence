@@ -14,7 +14,7 @@ import { GUIDE_HREF } from "@/server/readiness";
 import { requireHousehold, selectedChild } from "@/server/session";
 import { householdContext, loadChildRecords } from "@/server/state";
 import { childProgress, isScored, liveCourses } from "@/server/views";
-import { childCertificates } from "@/server/certificate";
+import { childCertificates, DIPLOMA_GRADE } from "@/server/certificate";
 import { gradeInWords } from "@/lib/domain/certificate";
 import { IncompleteSwitch, PrintTranscript } from "./client";
 import styles from "./page.module.css";
@@ -125,6 +125,11 @@ export default async function RecordsPage({ searchParams }: { searchParams: Prom
                 Print {gradeInWords(g)}
               </a>
             ))}
+            {certs.includes(DIPLOMA_GRADE) && (
+              <a className={cx(ui.btn, ui.dark)} href={`/api/diploma?child=${child.id}`} target="_blank" rel="noopener">
+                Print diploma
+              </a>
+            )}
           </div>
         )}
 
