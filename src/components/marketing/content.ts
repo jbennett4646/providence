@@ -4,7 +4,7 @@
  */
 
 export const hero = {
-  kicker: "Classical · Christian · Kindergarten through Grade Twelve",
+  kicker: "Classical · Christian · Kindergarten to Grade 5 today, growing to Grade 12",
   headline: "Education makes a kind of person.",
   body: "Every school forms one, through what it rewards and what it leaves out. We say plainly which: a child who reasons carefully, writes clearly, keeps their word, and can still be moved by a poem. Latin, the four-year history cycle, memory work, the seven virtues. The Greeks had an older name for this.",
   ctaPrimary: "Tour the parent dashboard",
@@ -118,7 +118,7 @@ export const plans: Plan[] = [
     price: "$100",
     blurb: "The whole platform, for the whole household.",
     items: [
-      "Every K–12 course, with year plans and term manuals",
+      "Every course from Kindergarten to Grade 5, with year plans and term manuals; Grades 6–12 to come",
       "Teach on screen or from printed booklets",
       "Per-subject pacing and the floor rule",
       "Attendance, progress reports and transcripts",

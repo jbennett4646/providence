@@ -14,6 +14,10 @@ const groups: Group[] = [
     label: "Joining",
     items: [
       {
+        q: "Which grades do you offer?",
+        a: "Today, Kindergarten through Grade 5, with every course complete for those grades. The academy is growing to Kindergarten through Grade 12, adding grades in order, so a child can stay with us all the way through high school.",
+      },
+      {
         q: "Can we join in the middle of the year?",
         a: "Yes. During setup, choose “joining partway through the year” and enter the week you’re in. Every course starts at the beginning of that term (Week 14 is in Term 3, so courses start at Week 13), and the days already taught are filled in so your 180-day count carries over. The days count attendance only; it’s the week that places the lessons.",
       },
