@@ -99,11 +99,13 @@ export async function forgotPassword(_prev: FormState, form: FormData): Promise<
   const token = await requestReset(await getDb(), email);
   if (token) {
     const link = `${await origin()}/reset?token=${token}`;
-    await sendMail({
+    const mail = {
       to: email,
       subject: "Reset your Providence Home Academy password",
       text: `Someone asked to reset the password for this account. If it was you, choose a new password here within two hours:\n\n${link}\n\nIf it wasn't you, ignore this email; nothing has changed.`,
-    });
+    };
+    // The answer stays the same when sending fails, so it doesn't reveal which emails have accounts.
+    await sendMail(mail).catch((e) => console.error("Password reset email failed", e instanceof Error ? e.message : "unknown error"));
   }
   return { ok: true, message: "If that email has an account, a reset link is on its way. It works for two hours." };
 }
