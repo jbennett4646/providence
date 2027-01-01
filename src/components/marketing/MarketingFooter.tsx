@@ -8,7 +8,10 @@ export function MarketingFooter({ children }: { children: ReactNode }) {
     <footer className={styles.footer}>
       <div className={styles.wrap}>
         <span className={styles.name}>PROVIDENCE HOME ACADEMY</span>
-        {children}
+        <div className={styles.right}>
+          {children}
+          <MarketingFooterLink href="/privacy">Privacy policy</MarketingFooterLink>
+        </div>
       </div>
     </footer>
   );

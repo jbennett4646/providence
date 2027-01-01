@@ -1,0 +1,29 @@
+.list {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--pa-text-2);
+  margin: 0 0 24px;
+  padding-left: 18px;
+}
+.list li {
+  margin-bottom: 8px;
+}
+.sure {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.sure input {
+  margin-top: 3px;
+  flex: none;
+}
+.delete {
+  background: var(--pa-deep);
+  color: var(--pa-on-dark);
+}
+.delete:hover:not(:disabled) {
+  background: var(--pa-deep-hi);
+  color: var(--pa-on-dark);
+}

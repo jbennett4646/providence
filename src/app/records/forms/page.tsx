@@ -132,6 +132,9 @@ export default async function FormsPage() {
 
             <section className={cx(ui.card, styles.box)}>
               <div className={styles.boxTitle}>{georgia ? "Details for the declaration" : "Household details"}</div>
+              <p className={styles.muted}>
+                Used only to fill in your forms. We don’t send them to the state. See our <Link href="/privacy">privacy policy</Link>.
+              </p>
               <DetailsForm
                 d={{
                   parentName: h.parentName ?? "",

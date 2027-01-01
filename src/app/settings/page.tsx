@@ -104,6 +104,14 @@ export default async function SettingsPage() {
             Open plan and billing
           </Link>
         </section>
+
+        <section className={cx(ui.card, styles.box)}>
+          <div className={styles.boxTitle}>Delete your account</div>
+          <div className={styles.boxSub}>Removes the household, every child’s records and all logins for good, and cancels your plan.</div>
+          <Link href="/settings/delete" className={ui.link}>
+            Delete the account
+          </Link>
+        </section>
       </div>
     </main>
   );

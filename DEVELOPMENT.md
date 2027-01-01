@@ -37,7 +37,7 @@ Without `DATABASE_URL`, development uses an embedded Postgres (PGlite) stored in
 
 Each prototype `screen` is a route:
 
-- Public: `/` (landing), `/faq`, `/student` (locked until Grade 6).
+- Public: `/` (landing), `/faq`, `/privacy`, `/student` (locked until Grade 6). `/privacy` describes what the code stores and where it goes: update it with any new personal data, cookie, outside service or analytics.
 - `/start`: sign-up and onboarding: household and parent account → children and grades → placement (each course's starting term, electives) → first day and days taught elsewhere → screen or paper. This replaces the prototype's demo seeds.
 - `/sign-in`, `/forgot`, `/reset`: parents sign in with email, students (Grade 6+) with a username.
 - `/billing`: plans, Stripe Checkout and the billing portal, and joining a parish or co-op by invite code.
@@ -62,6 +62,7 @@ A guide is reading for the parent that sits beside a grade's courses without bei
 
 - One parent account per household; from Grade 6 a child can have a student login (Settings), which sees only `/student`.
 - Passwords are hashed with scrypt; sessions are random tokens in an httpOnly cookie, stored hashed (`src/server/auth/`). Password-reset links last two hours and work once. Failed sign-ins are rate-limited per login in memory (per server).
+- A parent deletes the account at `/settings/delete` (linked from Settings, and from Billing for families whose plan has ended). `src/server/auth/delete-account.ts` cancels everything at Stripe first and deletes nothing if that fails; then the household row goes and the rest cascades. New tables holding family data must cascade from `households`, `children` or `users`.
 - Email goes through Resend when `RESEND_API_KEY` is set, otherwise to the server log in development only; production logs an error without the message (`src/server/mail.ts`).
 - Billing is off until `STRIPE_SECRET_KEY` is set; then a household needs an active plan (or its parish's) to open the app. To set it up:
   1. `STRIPE_SECRET_KEY=sk_test_… npm run stripe:setup` creates the $100 and $500 monthly prices and prints `STRIPE_PRICE_HOUSEHOLD` and `STRIPE_PRICE_PARISH`.

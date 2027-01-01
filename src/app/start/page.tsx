@@ -55,7 +55,7 @@ export default async function StartPage({ searchParams }: { searchParams: Promis
           <p className={styles.lede}>One parent account covers the household and every child in it. You’ll add the children next, then place them and set the school year.</p>
           <AccountForm invite={sp.invite ?? ""} />
           <p className={styles.foot}>
-            Already have an account? <Link href="/sign-in">Sign in</Link>.
+            Already have an account? <Link href="/sign-in">Sign in</Link>. What we keep about your family, and why, is in our <Link href="/privacy">privacy policy</Link>.
           </p>
         </div>
       </Screen>
