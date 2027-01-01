@@ -119,6 +119,9 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
             )}
           </>
         )}
+        <p className={styles.muted}>
+          Leaving for good? <Link href="/settings/delete">Delete your account</Link>.
+        </p>
       </div>
     </Screen>
   );
