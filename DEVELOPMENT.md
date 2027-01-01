@@ -62,7 +62,7 @@ A guide is reading for the parent that sits beside a grade's courses without bei
 
 - One parent account per household; from Grade 6 a child can have a student login (Settings), which sees only `/student`.
 - Passwords are hashed with scrypt; sessions are random tokens in an httpOnly cookie, stored hashed (`src/server/auth/`). Password-reset links last two hours and work once. Failed sign-ins are rate-limited per login in memory (per server).
-- Email goes through Resend when `RESEND_API_KEY` is set, otherwise to the server log (`src/server/mail.ts`).
+- Email goes through Resend when `RESEND_API_KEY` is set, otherwise to the server log in development only; production logs an error without the message (`src/server/mail.ts`).
 - Billing is off until `STRIPE_SECRET_KEY` is set; then a household needs an active plan (or its parish's) to open the app. To set it up:
   1. `STRIPE_SECRET_KEY=sk_test_… npm run stripe:setup` creates the $100 and $500 monthly prices and prints `STRIPE_PRICE_HOUSEHOLD` and `STRIPE_PRICE_PARISH`.
   2. In Stripe, add a webhook endpoint at `<SITE_URL>/api/stripe/webhook` for `checkout.session.completed` and `customer.subscription.*`, and set `STRIPE_WEBHOOK_SECRET`.
