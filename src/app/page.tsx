@@ -256,7 +256,7 @@ export default function LandingPage() {
       </section>
 
       <MarketingFooter>
-        <MarketingFooterLink href="/faq">Curriculum · Community · Tuition · Questions</MarketingFooterLink>
+        <MarketingFooterLink href="/faq">FAQ</MarketingFooterLink>
       </MarketingFooter>
     </main>
   );
